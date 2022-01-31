@@ -317,3 +317,215 @@ If nobody has said anything in a while (about three minutes), Bucket will someti
 *[http://twitter.com/FakeAnimalFacts Fake Animal Facts (Twitter)]
 *[http://twitter.com/God_Damn_Batman God Damn Batman (Twitter)]
 If Bucket doesn't quote one of the websites, he displays a random factoid.
+
+
+== Variable editing ==
+Some variables can be edited.
+=== Editable variables ===
+:All editable variables are currently protected, which means they cannot be edited by normal users.
+
+Parts of speech
+*$adjective
+*$adverb
+*$article
+*$noun
+*$preposition
+*$soiafpreposition
+*$verb
+
+People
+*$band
+*$op
+*$celebrity
+
+Places
+*$country
+*$room
+*$state
+*$place
+
+Things
+*$bodypart
+*$color
+*$ejaculation
+*$gait
+*$mood
+*$occupation
+*$profession
+*$official
+*$vehicle
+*$weekday
+
+Critters
+*$animal
+*$op
+*$pokemon
+
+Numbers
+*$digit
+*$nonzero
+*$hex
+
+=== Listing ===
+==== Listing editable variables ====
+Address "list vars" to Bucket to get a list of known variables that are editable.
+==== Listing the values in a variable ====
+You can get all the values in a variable by using "list var {variable}" with "{variable}" being replaced by the variable you wish to see.
+:Bucket will display a link to the list of variables if there are too many variables to list. (Similar to literal[*])
+
+=== Editing variables ===
+==== Adding to a variable ====
+Addressing "add value {variable} {value}" (replace "{variable}" with the variable you wish to add to and replace "{value}" with the thing you wish to add to the variable) to Bucket will add a value to that variable.
+==== Removing from a variable ====
+"remove value {variable} {value}" (again, replace "{variable}" with the variable you wish to remove from and replace "{value}" with the thing you wish to remove from the variable).
+:Do this if you have a good reason for doing it.
+==== Setting a variable type ====
+"var {variable} type {var|verb|noun}" Sets the "type" of a variable.  Verb type variables can accept a "-ing" and "-ed" and "-s" suffix, while noun types can accept "-s" and update the "a/an" prefix. You can see whether a variable what type a variable is by using "list vars" and checking if there is a "(n)" for noun-types or a "(v)" for verb-types behind the variable.
+
+== User Commands ==
+
+;Adding factoids
+:X is Y
+:X are Y (plural)
+:X <reply> Y
+:X <action> Y
+:X <verb> Y
+::For example: X <drinks> Y
+:::It lets you use a verb that isn't "is" or "are"! 
+;Bucket, literal X
+:gives the first few factoids for X
+;Bucket, literal[#] X
+:pages through the next factoids for X
+;Bucket, literal[*] X
+:dump out all the factoids for X to a URL
+;List items
+:Lists out the current inventory.
+;Bucket, X =~ /phrase/
+:pick a factoid at random from the factoids of X that includes 'phrase'
+;Bucket, X =~ s/a/b/
+:bucket will replace the first instance of "a" it finds with "b" in the factoid called X
+;Bucket, undo last
+:undo the last modification made (only works if it was done by the same user who calls undo)
+;$who
+:when a factoid is triggered, all instances of this keyword will be substituted for by the nick of whomever triggers the factoid.
+;$someone
+:replaces with the nick of a random person who may or may not be in channel at the time.
+;$item
+:replaces with a random item in his inventory.
+;$giveitem
+:replaces with a random item in his inventory, and deletes that item.
+;Bucket, shut up
+:stop talking in channel for one minute.
+;Bucket, stats
+:Give some numbers on what Bucket knows and has learned.  The totals update every 10 minutes or so.
+;Bucket, something random
+:Show a random factoid.
+;Bucket, what was that?
+:will respond with the factoid related to the last tidbit uttered.
+;Bucket, list vars
+:show all the defined variables
+;Bucket, list var {variable} 
+:show all the values of a variable (or at least as many as would fit in one line)
+;Bucket, add value {variable} {value}
+:add a new value to the already defined variable (only if it's unprotected)
+;Bucket, remove value {var} {value}
+:remove value &lt;value&gt; from variable (only if it's unprotected)
+;Bucket, remember {nick} {snippet}
+:Look in the last few lines in channel for a line containing the partial line mentioned.  If found, add it to a 'nick quotes' factoid in the form of <{nick}> {line that was found}'.  The number of lines remembered per channel is controlled by the history_size parameter.
+;Bucket, I am {gender}
+:Tell bucket what gender he should use to refer to you.  See the gender docs for complete details.
+;Bucket, what is my gender?
+:Ask bucket to report your gender.
+;Bucket, restore topic
+:Ask Bucket to restore the previous topic in the current channel, if possible.
+;Bucket, how many syllables in {word}?
+:Find the number of syllables Bucket believes to be in the word, as used to find haiku.
+
+=== Ops only commands ===
+
+==== Factoids ====
+;Bucket, alias X => Y
+:make requests for X return Y.  Can be chained, cannot be looped.
+;Bucket, merge X => Y
+:first move all of the existing factoids from X to Y.  Then create an alias.  Cannot (currently) be undone.
+;Bucket, delete X
+:delete all the factoids for X.
+;Bucket, delete #nnnnn
+:delete the factoid numbered #nnnnn.
+;Bucket, forget that
+:delete the most recent factoid referenced in this channel (only that answer, not the entire factoid).
+;Bucket, forget #nnnnn
+:delete the factoid numbered #nnnnn.
+:this doesn't work in private messages unfortunately.
+;Bucket, undo last [#channel]
+:undo the last change made in channel (or in the specified channel).
+;Bucket, protect X
+:lock down all the factoids for X, so only ops can modify them.  If X is $var, will protect the variable so only ops can add values to and remove values from it.
+;Bucket, unprotect X
+:opposite of protect.
+;Bucket, lookup #n
+:Show the factoid with ID of n.
+;Bucket, load plugin foo
+:Look for, and load the plugin named 'foo'. Should be found in the plugins directory, with the name plugin.foo.pl
+;Bucket, unload plugin foo
+:Remove the previously loaded plugin
+
+==== Variables ====
+;Bucket, create var {variable}
+:creates a new variable with that name.  By default, new variables are always protected.
+;Bucket, remove var {variable}
+:delete the variable.  
+;Bucket, protect X
+:lock down all the factoids for X, so only ops can modify them.  If X is $var, will protect the variable so only ops can add values to and remove values from it.
+;Bucket, unprotect X
+:opposite of protect.
+
+==== Items ====
+;Bucket, delete item #X
+:delete item #x from Bucket's carried inventory and from the database.  Use 'detailed inventory' to get the item numbers for the current inventory.
+;Bucket, detailed inventory
+:list all the items currently carried with item numbers.  Required before a 'delete item #X' command can be used.
+
+==== Settings ====
+;Bucket, set X Y
+:Set variable X to Y.  If Y isn't specified, will list all valid configuration variable names.
+;Bucket, get X
+:Read the value of X.
+
+==== Users ====
+;Bucket, ignore X
+:Ignore anything X says.
+;Bucket, unignore X
+:Stop ignoring X.
+;Bucket, list ignored
+:List all who are currently ignored.
+;Bucket, exclude X
+:Don't consider X as a valid $someone.
+;Bucket, unexclude X
+:Restore X to the possible list of $someone.
+;Bucket, {nick} is {gender}
+:Set the gender for {nick}.  See gender docs for the complete details.
+;Bucket, don't quote {nick}
+:Don't allow the 'remember' command to be used on <nick>.
+;Bucket, do quote {nick}
+:Undo the 'don't quote' command.
+
+==== Miscellaneous commands ====
+;Bucket, shut up|go away
+:stop talking in channel.  Bucket will still respond to queries from ops.
+;Bucket, shut up for (a min|a moment|a bit|a while)
+:shut up for some time then come back (60 sec|1 min ± 30 sec|6 min ± 2 min|45 min ± 15 min).  (Ops only; non-ops can say shut up for however long, but Bucket will still only leave for the usual amount of time)
+;Bucket, shut up for nnn(s|m|h)
+:shut up for nnn seconds, minutes or hours, then come back.  (Ops only; non-ops can say shut up for however long, but Bucket will still only leave for the usual amount of time)
+;Bucket, unshut up|come back
+:resume talking in channel.  (Ops only)
+;Bucket, join #X|part #X
+:guess!
+;Bucket, stat keys
+:List all the known statistic keys.
+;Bucket, stat {key}
+:Get the value of that particular key.
+;Bucket, restore topic #channel
+:Ask Bucket to restore the previous topic of #channel, if possible.
+;Bucket, {word} has {number} syllables
+:Advise Bucket of the number of syllables in the word.
