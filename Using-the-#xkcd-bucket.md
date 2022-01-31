@@ -1,4 +1,4 @@
-Bucket has an outer shell of metal(citation needed); within the metal is a protective layer of high density plastic(citation needed), in which may or may not reside pure HOH(citation needed). There(citation needed) can only be speculation about what else the Bucket contains.(citation needed)
+Bucket has an outer shell of metal;<sup>[_citation needed_]</sup> within the metal is a protective layer of high density plastic,<sup>[_citation needed_]</sup> in which may or may not reside pure HOH.<sup>[_citation needed_]</sup> There<sup>[_citation needed_]</sup> can only be speculation about what else the Bucket contains.<sup>[_citation needed_]</sup>
 
 = Using the #XKCD Bucket =
 #Do not make our Bucket stupid or mean. Any stupiding of the Bucket may cause an op to tell Bucket to ignore you.
