@@ -24,30 +24,30 @@ The most common type of factoid you can teach to Bucket is by simply saying "X i
 :Be careful about accidentally creating a new factoid while talking to Bucket.
 :You can also say "X is also Y", this was formerly required to attach multiple factoids to one trigger so you may see older users use this.
 :If you type "X is Y is Z", Bucket will split it on the first "is", making the trigger "X" and the factoid "Y is Z" and Bucket will respond "X is Y is Z".  
-::If you wanted 'X is Y' to trigger 'Z', teach Bucket 'X is Y <is> Z'.  See <verb> below.
+::If you wanted 'X is Y' to trigger 'Z', teach Bucket 'X is Y &lt;is&gt; Z'.  See &lt;verb&gt; below.
 
 ==== X are Y ====
 Similar to "X is Y", you can teach this kind of factoid by simply saying "X are Y" and if someone says X later on, Bucket will reply "X are Y"
-==== X <verb> Y ====
-You can use other things instead of "is" or "are" by putting them inside greater and lesser-than signs, such as "X <hates> Y" or "X <compliments> Y"
-==== X<'s> Y ====
+==== X &lt;verb&gt; Y ====
+You can use other things instead of "is" or "are" by putting them inside greater and lesser-than signs, such as "X &lt;hates&gt; Y" or "X &lt;compliments&gt; Y"
+==== X&lt;'s&gt; Y ====
 After using this, if someone says "X", Bucket will respond "X's Y".
 :Apostrophes - learn how to use them before using this.
 
-==== X <reply> Y ====
-You can say "X <reply> Y", when someone says "X", Bucket will respond "Y".
-:You might see some people using "X is <reply> Y", this was formerly required so you may see older users use it.
-==== X <action> Y ====
-If you use "X <action> Y", when someone says "X", Bucket will use "/me Y".
+==== X &lt;reply&gt; Y ====
+You can say "X &lt;reply&gt; Y", when someone says "X", Bucket will respond "Y".
+:You might see some people using "X is &lt;reply&gt; Y", this was formerly required so you may see older users use it.
+==== X &lt;action&gt; Y ====
+If you use "X &lt;action&gt; Y", when someone says "X", Bucket will use "/me Y".
 :Like the above two types, retain the greater-than and lesser-than signs.
 ==== Slash commands ====
 Bucket is not run on a client; she is his own entity.  This means that slash commands (things like /me, /msg, /quit, etc) '''do not work.'''  '''Do not put them in''', you'll only anger those who have to clean up your mess.  
 :Also, escaping (using the \ to get things like question marks to go in on a factoid) is no longer needed.
 
 ==== Remember quote ====
-If you type "remember {nick} {snippet}" where "{snippet}" is a snippet from a line that has been said by the person in "{nick}", Bucket will remember that factoid under the trigger "{nick} quotes". When that quote factoid is triggered, Bucket will respond "<Example> Lorem Ipsum"
+If you type "remember {nick} {snippet}" where "{snippet}" is a snippet from a line that has been said by the person in "{nick}", Bucket will remember that factoid under the trigger "{nick} quotes". When that quote factoid is triggered, Bucket will respond "&lt;Example&gt; Lorem Ipsum"
 :If you see a person known as "Spork" say something that you wish to quote with the "remember" command, '''don't do it.''' The fury of a thousand fish will descend upon you.
-:When Bucket is remembering a "/me" action, instead of the regular "<Example> Lorem Ipsum" he'll say "* Example lorem ipsumed."
+:When Bucket is remembering a "/me" action, instead of the regular "&lt;Example&gt; Lorem Ipsum" he'll say "* Example lorem ipsumed."
 
 
 == Searching for factoids ==
@@ -60,21 +60,21 @@ Typing "literal[*] X" will make Bucket produce a url linking to a text file of a
 ==== Triggering a specific factoid ====
 "X =~ /m/" will make Bucket reply with the first factoid in that trigger which contains "m".
 ==== Listing the details of a factoid ====
-"what was that?" will make Bucket list the factoid's details thusly: "That was X(#77777): <reply> Y", the number being the factoid's ID.
+"what was that?" will make Bucket list the factoid's details thusly: "That was X(#77777): &lt;reply&gt; Y", the number being the factoid's ID.
 
 
 == Editing factoids ==
 ==== Substitution editing ====
 Telling Bucket "X =~ s/m/n/" will replace "m" with "n" in the factoids for the trigger "X". Adding an "i" flag ("X =~ s/m/n/i") replaces case-insensitively. If there are multiple occurrences of "m", Bucket will edit the first instance in the trigger's first matching factoid. Ops can add a "g" flag to replace all occurrences.
 
-Slashes should not be backslash-escaped in the string--use any other delimiter, such as a comma, as a replacement for slashes. <nowiki>Example: to change "The best site <is> http://google.com/search " to "The best site <is> http://xkcd.com ", you could type: " Bucket: The best site =~ s,http://google.com/search,http://xkcd.com, "
+Slashes should not be backslash-escaped in the string--use any other delimiter, such as a comma, as a replacement for slashes. <nowiki>Example: to change "The best site &lt;is&gt; http://google.com/search " to "The best site &lt;is&gt; http://xkcd.com ", you could type: " Bucket: The best site =~ s,http://google.com/search,http://xkcd.com, "
 </nowiki>
 
 ==== Undo ====
 "undo last" undoes the last change made to a factoid (editing one, adding one, deleting one.)  Non-ops can undo last only if they made the last change.
 
 == Word class variable ==
-Putting a word class variable in a factoid will replace the variable with a word from the appropriate word class. Variables apply only to Bucket's responses. For example, telling bucket "play with $who <reply> what would you like me to play with $who?" will not work.
+Putting a word class variable in a factoid will replace the variable with a word from the appropriate word class. Variables apply only to Bucket's responses. For example, telling bucket "play with $who &lt;reply&gt; what would you like me to play with $who?" will not work.
 ==== $noun ====
 Use "$noun" to place a noun variable which will become a noun when the factoid is triggered.
 : Bucket will properly work when you use "a $noun" and "$nouns"
@@ -94,7 +94,7 @@ Putting a username variable in a factoid will replace the variable with a userna
 "$someone" will be replaced by a username chosen from recent posters.
 :"$someone" used to be completely random, but was changed so that Bucket doesn't bother idle users as much.
 ==== $to ====
-"$to" will be replaced by the intended recipient, e.g. "<Someone> Bucket: yada yada" will replace $to with Bucket. If there is no intended recipient, it will fall back on $someone.
+"$to" will be replaced by the intended recipient, e.g. "&lt;Someone&gt; Bucket: yada yada" will replace $to with Bucket. If there is no intended recipient, it will fall back on $someone.
 
 ==== $op ====
 "$op" will be replaced by the name of one of the Ops. '''WARNING:''' This might get you kicked/banned!
@@ -200,11 +200,11 @@ This is a table of the five types of genders that you can choose and what pronou
 | its
 |-
 | Full name
-| <name>
-| <name>
-| <name>
-| <name>'s
-| <name>'s
+| &lt;name&gt;
+| &lt;name&gt;
+| &lt;name&gt;
+| &lt;name&gt;'s
+| &lt;name&gt;'s
 |}
 
 *The male set of pronouns uses the traditionally male pronouns, "he", "him" and "himself".
@@ -387,10 +387,10 @@ Addressing "add value {variable} {value}" (replace "{variable}" with the variabl
 ;Adding factoids
 :X is Y
 :X are Y (plural)
-:X <reply> Y
-:X <action> Y
-:X <verb> Y
-::For example: X <drinks> Y
+:X &lt;reply&gt; Y
+:X &lt;action&gt; Y
+:X &lt;verb&gt; Y
+::For example: X &lt;drinks&gt; Y
 :::It lets you use a verb that isn't "is" or "are"! 
 ;Bucket, literal X
 :gives the first few factoids for X
@@ -431,7 +431,7 @@ Addressing "add value {variable} {value}" (replace "{variable}" with the variabl
 ;Bucket, remove value {var} {value}
 :remove value &lt;value&gt; from variable (only if it's unprotected)
 ;Bucket, remember {nick} {snippet}
-:Look in the last few lines in channel for a line containing the partial line mentioned.  If found, add it to a 'nick quotes' factoid in the form of <{nick}> {line that was found}'.  The number of lines remembered per channel is controlled by the history_size parameter.
+:Look in the last few lines in channel for a line containing the partial line mentioned.  If found, add it to a 'nick quotes' factoid in the form of &lt;{nick}&gt; {line that was found}'.  The number of lines remembered per channel is controlled by the history_size parameter.
 ;Bucket, I am {gender}
 :Tell bucket what gender he should use to refer to you.  See the gender docs for complete details.
 ;Bucket, what is my gender?
@@ -444,9 +444,9 @@ Addressing "add value {variable} {value}" (replace "{variable}" with the variabl
 === Ops only commands ===
 
 ==== Factoids ====
-;Bucket, alias X => Y
+;Bucket, alias X =&gt; Y
 :make requests for X return Y.  Can be chained, cannot be looped.
-;Bucket, merge X => Y
+;Bucket, merge X =&gt; Y
 :first move all of the existing factoids from X to Y.  Then create an alias.  Cannot (currently) be undone.
 ;Bucket, delete X
 :delete all the factoids for X.
@@ -506,7 +506,7 @@ Addressing "add value {variable} {value}" (replace "{variable}" with the variabl
 ;Bucket, {nick} is {gender}
 :Set the gender for {nick}.  See gender docs for the complete details.
 ;Bucket, don't quote {nick}
-:Don't allow the 'remember' command to be used on <nick>.
+:Don't allow the 'remember' command to be used on &lt;nick>.
 ;Bucket, do quote {nick}
 :Undo the 'don't quote' command.
 
